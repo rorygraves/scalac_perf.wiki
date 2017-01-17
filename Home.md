@@ -14,4 +14,5 @@ Status - in branch https://github.com/rorygraves/scalac_perf/tree/linker
 This is aimed at producing and using a linker format for scalac, so scalac doesn't have to open and parse lots of class files in lots of jars. It should eventually enable overlapping compilation of dependent projects. More information is on the detail page LinkerInfo [Linker](Linker)
 
 ## Library
-### 
+### List filter
+Status
