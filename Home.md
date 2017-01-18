@@ -11,8 +11,59 @@ It is hoped that the ideas will get investigated and turn into issues, branches 
 ### Linker
 Status - in branch https://github.com/rorygraves/scalac_perf/tree/linker
 
-This is aimed at producing and using a linker format for scalac, so scalac doesn't have to open and parse lots of class files in lots of jars. It should eventually enable overlapping compilation of dependent projects. More information is on the detail page LinkerInfo [Linker](Linker)
+This is aimed at producing and using a linker format for scalac, so scalac doesn't have to open and parse lots of class files 
+in lots of jars. It should eventually enable overlapping compilation of dependent projects. 
+More information is on the detail page LinkerInfo [Linker](Linker)
 
 ## Library
-### List filter
-Status
+this will be lots of these so it is on a seperate page - see [LibraryWIP](LibraryWIP)
+
+# other Ideas awaiting proof/thought/love
+
+##scalac
+### GenASM parallelisation
+GenASM uses queus internally to do work on different phases from AST -> ASm -> bytes -> files
+
+This would process the queus in different threads. This is safe as there is no access to the AST and no interaction between these files after the initial AST -> ASM
+This may be less useful if [Linker](Linker) pays off but is still worth persueing. The file writing is the biggest overhead and could be parallelised.
+GenASM is a very expensive phase in compilation. May be reduced after https://github.com/rorygraves/scalac_perf/tree/arraySlice
+
+### parallel IO and parse for source
+currently the source files are read one by one and then split into lines and then parsed
+We should be able to do some or all of that in parallel and use nio to help
+
+### remove unused flags in scalac
+
+### stats collection in scalac
+does some work even if disabled
+
+## scalac/sbt
+### overlapping compilation
+using [Linker](Linker) we can get the result of the compilation symbols before the end of the compile. This is effectivily all of the symbol infor that we 
+need for a dependent compilation, so if we could get sbt to strt the next compilation before the previous one finished we could reduce the critical path to 
+somewhere between 25% and 40% of what it is now (based on some out of date timings) so that could make the compilation process 2.5 to 4 times faster
+
+## intellij/sbt
+### straight to jar 
+get intellijand sbt tobe ble to write straight to jars, so we dont have to generate lots of files and then write a jar, when a jar is all weactually want
+this makes build faster. For aproject that generates 10K files then a build typically deleted 10K files, the target jar, creates 10K, then jars them
+so just do the jars!
+
+## source code
+### implicit def should have return type
+this will happen soon in scala, and it makes the implicit search simpler (Martin Odersky explained), so if we can tidy are code up then it should be faster because we give the typer less work to do
+
+### implicit def should have return type
+this will happen soon in scala, and it makes the implicit search simpler (Martin Odersky explained), so if we can tidy are code up then it should be faster because we give the typer less work to do
+
+### imports 
+unused imports cost ( we found 2% cost on a random set of files). Probably a lot can be does with imports to make them faster. Single line is quicker. Can we share some processing of import between files in the safe package?
+
+### dead code 
+better ways to detect and remove dead code, if you have whole program knowledge
+
+### make method & vals & classes more private where possible
+makes sbt and incremental build faster 
+
+### make method final where possible
+runtime ???
