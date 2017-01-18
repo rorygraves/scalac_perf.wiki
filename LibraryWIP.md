@@ -34,4 +34,5 @@ This was spotted when looking atthe way that GenASM stores the pickled info usin
 Status - in https://github.com/scala/scala/compare/2.12.x...rorygraves:2.12.x_symbol_marking
 
 PRed to scala repo https://github.com/scala/scala/pull/5651 
+
 improve the efficiency of the way that symbols are marked. less temporary object creation
