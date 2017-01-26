@@ -53,11 +53,8 @@ so just do the jars!
 ### implicit def should have return type
 this will happen soon in scala, and it makes the implicit search simpler (Martin Odersky explained), so if we can tidy are code up then it should be faster because we give the typer less work to do
 
-### implicit def should have return type
-this will happen soon in scala, and it makes the implicit search simpler (Martin Odersky explained), so if we can tidy are code up then it should be faster because we give the typer less work to do
-
 ### imports 
-unused imports cost ( we found 2% cost on a random set of files). Probably a lot can be does with imports to make them faster. Single line is quicker. Can we share some processing of import between files in the safe package?
+unused imports cost ( we found 2% cost on a random set of files). Probably a lot can be does with imports to make them faster. Single line is quicker. Can we share some processing of import between files in the same package?
 
 ### dead code 
 better ways to detect and remove dead code, if you have whole program knowledge
@@ -66,4 +63,4 @@ better ways to detect and remove dead code, if you have whole program knowledge
 makes sbt and incremental build faster 
 
 ### make method final where possible
-runtime ???
+should make the runtime faster
