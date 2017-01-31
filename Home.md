@@ -56,9 +56,10 @@ somewhere between 25% and 40% of what it is now (based on some out of date timin
 
 ## intellij/sbt
 ### straight to jar 
-get intellijand sbt tobe ble to write straight to jars, so we dont have to generate lots of files and then write a jar, when a jar is all weactually want
-this makes build faster. For aproject that generates 10K files then a build typically deleted 10K files, the target jar, creates 10K, then jars them
-so just do the jars!
+get intellij and sbt to be capable to write straight to jars, so we don't have to generate lots of files and then write a jar, when a jar is all we actually want
+this makes build faster. For a project that generates 10K files then a build typically deleted 10K files, the target jar, creates 10K, then jars them so just do the jars!
+
+Some small interaction with GenBcode as this will need to cope better with incremental compilation
 
 ## source code
 ### implicit def should have return type
