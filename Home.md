@@ -15,18 +15,29 @@ This is aimed at producing and using a linker format for scalac, so scalac doesn
 in lots of jars. It should eventually enable overlapping compilation of dependent projects. 
 More information is on the detail page LinkerInfo [Linker](Linker)
 
+### GenBcode parallelisation and optimisation
+Status - in branch https://github.com/rorygraves/scalac_perf/tree/2.12.genBcodeParallel
+
+GenBcode uses queues internally to do work on different phases from AST -> ASM -> bytes -> files
+
+This would process the queues in different threads. This is safe as there is no access to the AST and no interaction between these files after the initial AST -> ASM
+This may be less useful if [Linker](Linker) pays off but is still worth persueing. The file writing is the biggest overhead and could be parallelised. There are a few other minor optimisations that we can do at the same time
+
+GenBcode  is a very expensive phase in compilation. May be reduced after https://github.com/rorygraves/scalac_perf/tree/arraySlice - no figures yet 
+
 ## Library
-this will be lots of these so it is on a seperate page - see [LibraryWIP](LibraryWIP)
+this will be lots of these so it is on a separate page - see [LibraryWIP](LibraryWIP)
 
 # other Ideas awaiting proof/thought/love
 
 ##scalac
-### GenASM parallelisation
-GenASM uses queus internally to do work on different phases from AST -> ASm -> bytes -> files
 
-This would process the queus in different threads. This is safe as there is no access to the AST and no interaction between these files after the initial AST -> ASM
-This may be less useful if [Linker](Linker) pays off but is still worth persueing. The file writing is the biggest overhead and could be parallelised.
-GenASM is a very expensive phase in compilation. May be reduced after https://github.com/rorygraves/scalac_perf/tree/arraySlice
+### LocalOpt
+this does optimisation within a local scope, e.g. a method. It makes lots of calls like compilerSettings.optNone and opt* call that call to optEnabled in ScalaSettings. Is this run mutiple times per method it seems expensive to be doing this using set logic, so maybe the values should be snapped to a constant for the compilation run. T extend that maybe all of the compiler setting should be immutable. For example - look at ScalaSettings.optAddToBytecodeRepository which does 18 set operation to evaluate. Maybe just change then to be lazy vals
+
+No data to back this up as yet - just code inspection
+
+Changes will likely overlap/conflict with GenBcode parallelisation, so should probably wait until that stabalizes
 
 ### parallel IO and parse for source
 currently the source files are read one by one and then split into lines and then parsed
