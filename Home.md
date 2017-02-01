@@ -25,19 +25,20 @@ This may be less useful if [Linker](Linker) pays off but is still worth persuein
 
 GenBcode  is a very expensive phase in compilation. May be reduced after https://github.com/rorygraves/scalac_perf/tree/arraySlice - no figures yet 
 
+### LocalOpt and Settings
+Status - in branch https://github.com/rorygraves/scalac_perf/tree/2.12.x_perRunImmutableSettings
+
+this does optimisation within a local scope, e.g. a method. It makes lots of calls like compilerSettings.optNone and opt* call that call to optEnabled in ScalaSettings. Is this run mutiple times per method it seems expensive to be doing this using set logic, so maybe the values should be snapped to a constant for the compilation run. T extend that maybe all of the compiler setting should be immutable. For example - look at ScalaSettings.optAddToBytecodeRepository which does 18 set operation to evaluate. Maybe just change then to be lazy vals
+
+No data to back this up as yet - just code inspection
+
+Changes will likely overlap/conflict with GenBcode parallelisation
 ## Library
 this will be lots of these so it is on a separate page - see [LibraryWIP](LibraryWIP)
 
 # other Ideas awaiting proof/thought/love
 
 ##scalac
-
-### LocalOpt
-this does optimisation within a local scope, e.g. a method. It makes lots of calls like compilerSettings.optNone and opt* call that call to optEnabled in ScalaSettings. Is this run mutiple times per method it seems expensive to be doing this using set logic, so maybe the values should be snapped to a constant for the compilation run. T extend that maybe all of the compiler setting should be immutable. For example - look at ScalaSettings.optAddToBytecodeRepository which does 18 set operation to evaluate. Maybe just change then to be lazy vals
-
-No data to back this up as yet - just code inspection
-
-Changes will likely overlap/conflict with GenBcode parallelisation, so should probably wait until that stabalizes
 
 ### parallel IO and parse for source
 currently the source files are read one by one and then split into lines and then parsed
