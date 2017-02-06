@@ -39,7 +39,7 @@ this will be lots of these so it is on a separate page - see [LibraryWIP](Librar
 # other Ideas awaiting proof/thought/love
 
 ## library
-in a separate page see [LibraryIdeas](LibraryIdeas)
+in a separate page see [Library Ideas](Library-ideas)
 
 
 ##scalac
