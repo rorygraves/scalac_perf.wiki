@@ -2,7 +2,9 @@
 most of thees are around collections, so lets deal with them first
 ## Collections
 * lots of unit and performance tests are needed. Performance test should include memory allocation and size, to try to ratchet this down
+
 ### Map and HashMap ( immutable) 
+
 #### Builders
 This is not great from a performance perspective. Map and HashMap builder is a simple minimal implementation, wrapping a immutable underlying Map1-4 or HashMap. There are some simple thing that we can do here. This gets used where you build a Map(...) or myMap.map, myMap.toMap etc, so expect it to be hot
 * Map4 -> HashMap transition is very bad. Lots of unneeded temporary object allocation
