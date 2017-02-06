@@ -81,9 +81,3 @@ makes sbt and incremental build faster
 
 ### make method final where possible
 should make the runtime faster
-
-### Map4 + is ineffecient
-
-HashMap + ((key1, value1), (key2, value2), (key3, value3), (key4, value4), (key, value
-
-This creates a list - of tuples, then sends it to a method that takes two parameters + a varargs..... D'OH
