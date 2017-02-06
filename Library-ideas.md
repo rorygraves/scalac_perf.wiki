@@ -11,6 +11,7 @@ This is not great from a performance perspective. Map and HashMap builder is a s
 * should have a first class TrieMapBuilder that can build a HashMap (which is a TrieMap). Need to be better for small and large maps
 ** maybe different builders, or a delegate in the builder. Maybe we could get this from the size hint on a builder, or the source collection as a hint 
 * consider if a TrieMap should have mutable fields ( or array data) 
+
 ### Other Map implementations 
 may be better for different circumstances depending on application. Maybe a Array based HashMap or FingerMap
 
@@ -20,7 +21,10 @@ we should be able to detect how much time we spent in builders, transforming cod
 ## zipWithIndex
 Is there a better implementation or pattern here? How often is it .zipWithIndex when we could avoid the temp collection
 ie just a iterator
+
     for ((index, value) <- foo.iterateWithIndex)
+
 rather than
+
     for ((index, value) <- foo.zipWithIndex)
 
