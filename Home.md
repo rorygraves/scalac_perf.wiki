@@ -38,6 +38,10 @@ this will be lots of these so it is on a separate page - see [LibraryWIP](Librar
 
 # other Ideas awaiting proof/thought/love
 
+## library
+in a separate page see [LibraryIdeas](LibraryIdeas)
+
+
 ##scalac
 
 ### parallel IO and parse for source
