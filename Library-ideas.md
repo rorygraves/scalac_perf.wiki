@@ -12,6 +12,8 @@ This is not great from a performance perspective. Map and HashMap builder is a s
 * should have a first class TrieMapBuilder that can build a HashMap (which is a TrieMap). Need to be better for small and large maps
 ** maybe different builders, or a delegate in the builder. Maybe we could get this from the size hint on a builder, or the source collection as a hint 
 * consider if a TrieMapBuilder should have mutable fields ( or array data) 
+* allow some structural sharing when adding to TrieMaps ( you can add the tree if there are no conflicts ie map1 ++ map2 should be a tree merge. Share the trees is faster and smaller
+* allow structural sharing between the builder and the eventual tree (builder ++= map)
 
 ### Other Map implementations 
 may be better for different circumstances depending on application. Maybe a Array based HashMap or FingerMap
