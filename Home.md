@@ -70,6 +70,14 @@ Some small interaction with GenBcode as this will need to cope better with incre
 ### implicit def should have return type
 this will happen soon in scala, and it makes the implicit search simpler (Martin Odersky explained), so if we can tidy are code up then it should be faster because we give the typer less work to do
 
+### avoid temporary collections
+* (list ++ list).map
+
+### poor API usage (particually those which generate objects or burn CPU)
+Either in the compiler or a a separate (lint style) tool create warnings for poor code usage. Maybe some can be done in the cleanup phase
+* temporary collection generation when we only need iterators
+* .map{...}.flatten
+
 ### imports 
 unused imports cost ( we found 2% cost on a random set of files). Probably a lot can be does with imports to make them faster. Single line is quicker. Can we share some processing of import between files in the same package?
 
