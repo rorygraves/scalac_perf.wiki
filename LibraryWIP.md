@@ -8,7 +8,7 @@ generally small point fixes
 When a list is map the original implementation eagerly creates a builder appending results and eventually calls build to create the results
 It turns out that the compiler does a lot of this. This was spotted as a hot method for object allocation
 
-### List filter
+### List filter/filterNot - *MERGED*
 Status - in branch https://github.com/rorygraves/scalac_perf/tree/2.11.x_filter_opt
 
 PR to scala repo https://github.com/scala/scala/pull/5664 
