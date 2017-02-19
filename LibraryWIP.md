@@ -3,12 +3,7 @@
 
 generally small point fixes
 
-### List mapConserve
-
-Status - PRed to scala/scala
-from branch https://github.com/rorygraves/scalac_perf/tree/2.12.x_mapConserve
-
-PR to scala repo - https://github.com/scala/scala/pull/5664 
+### List mapConserve - *MERGED*
 
 When a list is map the original implementation eagerly creates a builder appending results and eventually calls build to create the results
 It turns out that the compiler does a lot of this. This was spotted as a hot method for object allocation
