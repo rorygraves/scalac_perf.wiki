@@ -28,7 +28,6 @@ use the standard builder/iterator pattern to build the new data. This simple fix
 This was spotted when looking atthe way that GenASM stores the pickled info using take
 
 ### Symbol marking - *Merged*
-Status - in https://github.com/scala/scala/compare/2.12.x...rorygraves:2.12.x_symbol_marking
 
 Merged -  https://github.com/scala/scala/pull/5651 
 
