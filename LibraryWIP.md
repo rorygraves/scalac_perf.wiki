@@ -17,8 +17,7 @@ When a list is traversed with filter/FilterNot  the original implementation eage
 Sometimes the list is empty, or contains a common tail of the original list, or even is the same list unchanged. This change optimises these code paths the reduce the cpu and memory used
 It turns out that the compiler does a lot of this. This was spotted as a hot method for object allocation
 
-### Array slice 
-Status - in branch https://github.com/rorygraves/scalac_perf/tree/arraySlice
+### Array slice - *MERGED*
 
 PR to scala repo https://github.com/scala/scala/pull/5664 
 
