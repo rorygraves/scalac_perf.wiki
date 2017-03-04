@@ -5,6 +5,8 @@ This wiki is intended to be dynamic and a first source of what is going on and w
 
 It is hoped that the ideas will get investigated and turn into issues, branches and PRs to be pushed back the main scala repo, so if you want to pick up an idea or work on it mention this in the wiki so other can assist
 
+Checkout https://github.com/rorygraves/scalac_perf/wiki/Getting-started-with-compiler-hacking to get a walkthough of getting setup on the compiler.
+
 ***
 # Work in progress
 ## scalac
