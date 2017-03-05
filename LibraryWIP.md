@@ -17,6 +17,9 @@ This avoid the boxing - however we are unable to create a benchmark to show the 
 
 Rory to PR - other Regex methods?
 
+I've spent some time on it and did not find anything to do :(. All tested optimizations was bit slower.
+(Kris from scalasphere). 
+
 ### Review all zipWithIndex usage in compiler
 
 e.g. BCodeHelpers.emitParamAnnotations  generates waste to index each element
