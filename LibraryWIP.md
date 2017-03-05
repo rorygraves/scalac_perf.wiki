@@ -7,7 +7,7 @@ generally small point fixes
 Rory to PR
 ### List() performance check
  ?
-### Avoid creating boxed Depth
+### Avoid creating boxed Depth - PRed to scala/scala
 
 Depth.max boxes to do comparison
 Code available at https://github.com/rorygraves/scalac_perf/tree/2.12.x_depthboxing
