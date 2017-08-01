@@ -39,6 +39,8 @@ Changes will likely overlap/conflict with GenBcode parallelisation
 ### Cleanup 
 this phase does some rework of Array.apply. Can we do something similar with other apply methods ( e.g. List, Map, Set ) for the simple cases (where we know the length & type of the parameters etc)
 
+### Read files to parse in parallel
+
 ## Library
 this will be lots of these so it is on a separate page - see [LibraryWIP](LibraryWIP)
 
